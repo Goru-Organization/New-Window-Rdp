@@ -1,0 +1,22 @@
+
+name: Windows Runner Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check Windows
+        shell: pwsh
+        run: |
+          Write-Host "Windows machine started!"
+          Get-ComputerInfo | Select-Object WindowsProductName
+          Get-PSDrive C
+          Get-CimInstance Win32_Processor |
+            Select-Object Name, NumberOfCores
+          Get-CimInstance Win32_ComputerSystem |
+            Select-Object TotalPhysicalMemory
